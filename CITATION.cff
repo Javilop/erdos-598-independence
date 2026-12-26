@@ -1,26 +1,27 @@
 cff-version: 1.2.0
-message: "Please cite the paper and the revision consulted. The key ideas are due to Laver, Kunen, Foreman and Wu; see the paper."
-title: "Erdős Problem #598 is independent of ZFC relative to a huge cardinal"
+message: "Please cite the paper and the revision consulted. The method is due to Eskew and Hayut, the proof idea and first draft of the supercompact argument to Astra (OpenAI Codex), the 0-sharp side to Wu, and the earlier huge-cardinal route to Laver, Kunen and Foreman; see the paper."
+title: "Erdős Problem #598 is independent of ZFC relative to a supercompact cardinal"
 authors:
   - family-names: Lopez
     given-names: Javi
 type: software
-version: "1.1.0"
+version: "2.0.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/Javilop/erdos-598-independence"
 date-released: 2026-12-26
 keywords:
   - Erdős problems
   - partition calculus
+  - supercompact cardinal
   - huge cardinal
   - independence
 preferred-citation:
   type: unpublished
-  title: "Erdős Problem #598 is independent of ZFC relative to a huge cardinal: a complete proof of the huge-cardinal side, after Laver, Kunen, Foreman and Wu"
+  title: "Erdős Problem #598 is independent of ZFC relative to a supercompact cardinal: an adaptation of the Eskew–Hayut reflection argument"
   authors:
     - family-names: Lopez
       given-names: Javi
   year: 2026
   url: "https://github.com/Javilop/erdos-598-independence/blob/main/paper.tex"
   license: CC-BY-4.0
-  notes: "Drafted with Claude Opus 5.5 (Anthropic). Not peer reviewed."
+  notes: "Version 2.0. Proof idea and first draft of the supercompact argument by Astra (OpenAI Codex); rewritten and checked by Claude Opus 5.5 (Anthropic) agents. Not peer reviewed; no human has verified the mathematics."

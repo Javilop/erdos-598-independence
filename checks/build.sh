@@ -17,8 +17,9 @@ from pathlib import Path
 import sys
 import unicodedata
 s = unicodedata.normalize("NFKC", Path(sys.argv[1]).read_text())
-for w in ("Erdős", "Theorem A", "Theorem B", "Laver", "Foreman", "Wu",
-          "Komj", "huge", "Lemma", "Corollary"):
+for w in ("Erdős", "Theorem A", "Theorem B", "Theorem C", "Laver",
+          "Foreman", "Wu", "Komj", "Eskew", "supercompact", "huge",
+          "Lemma", "Corollary"):
     if w not in s:
         sys.exit("Missing text: " + w)
 if any(w in s for w in ("\0", "\ufffd", "??")):

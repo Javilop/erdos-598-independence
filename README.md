@@ -1,32 +1,41 @@
-# Erdős Problem #598 is independent of ZFC relative to a huge cardinal
+# Erdős Problem #598 is independent of ZFC relative to a supercompact cardinal
 
-**Javi Lopez, with Claude Opus 5.5 (Anthropic) · 26 December 2026 · version 1.1**
+**Javi Lopez, with Astra (OpenAI Codex) and Claude Opus 5.5 (Anthropic) · 26 December 2026 · version 2.0**
 
 [LaTeX source](paper.tex) · [PDF (CI artifact `paper-pdf`)](https://github.com/Javilop/erdos-598-independence/actions/workflows/build.yml?query=branch%3Amain) · [Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/598.lean)
 
-## Credit first
+## Main result
 
-This note claims **no new theorem**. The key ideas belong to others:
+Let κ be (2^κ)⁺-supercompact and put m = (2^κ)⁺. Then some inaccessible ρ < κ has this property: after the collapse Col(ω₁, 2^ρ), CH holds, and every colouring of the countable subsets of m with ℵ₂ colours is bounded below ℵ₂ on all countable subsets of some set of size ℵ₂. So `erdos_598` fails at m. An inaccessible (2^κ)⁺-subcompact cardinal also suffices.
 
-* **The huge-cardinal side** goes back to **R. Laver** (1982, §4). As reported, his §4 gives, from a huge cardinal, a model of ℵ₃ → [ℵ₂]^ℵ₀ with ℵ₂ colours and at most ℵ₁ of them on some set of size ℵ₂ (the reading of the exponent is the open point below). The relation is recorded in **P. Komjáth**'s survey [The Erdős–Hajnal problem list](https://doi.org/10.1017/bsl.2025.1) (Bull. Symb. Logic, 2025). We know Laver's statement only second-hand.
-* A second route to the same side combines the **Kunen–Laver** model of (ω₃, ω₂) ↠ (ω₂, ω₁) with **M. Foreman**'s theorem (2002) that, under CH, this Chang property is equivalent to ω₃ → [ω₂]^ω with ω₂ colours. Both are restated in Foreman's open-access survey ([Bull. Symb. Logic 21 (2015)](https://doi.org/10.1017/bsl.2015.19), Theorems 1.6 and 1.8).
-* **The positive side** is **F. Wu**'s ([MathOverflow 511508](https://mathoverflow.net/questions/511508), May 2026): a negative instance implies that 0^♯ exists, so the answer is yes in L.
+**F. Wu** proved the other side ([MathOverflow 511508](https://mathoverflow.net/questions/511508), May 2026): a negative instance implies that 0^♯ exists, so the answer is yes in L. Together, #598 is independent of ZFC relative to a (2^κ)⁺-supercompact cardinal. This holds for the universally quantified form used by Formal Conjectures and by Erdős (1987). A set-theoretic reading of the Lean statement also needs an inaccessible above m, and a supercompact cardinal provides one.
 
-Wu left open whether Laver's exponent counts subsets of **size** ℵ₀, which is what #598 needs, or subsets of **order type** ω. The same question applies to Foreman's exponent. We could not read Laver's paper, Foreman's 2002 paper or his Handbook chapter.
+## Honest framing
 
-## What the note does
+* **The method is Eskew and Hayut's** ([Trans. Amer. Math. Soc. 370 (2018)](https://doi.org/10.1090/tran/7260); arXiv:1607.04904v5, Lemma 21(1), Claim 18, Theorem 17, Definition 16). Our proof is their Lemma 21(1) run with countable sets in place of finite ones, with all colours below the critical point and without GCH. Experts will see it as a routine adaptation.
+* As far as we found, **it is not in print**. So far the hypotheses recorded for the negative side were a huge cardinal (Laver 1982, as reported; Kunen and Laver with Foreman 2002; version 1 of this note) and I1 (Wu; the Erdős Problem a Day working report; Plasma). This note lowers that to the supercompact level. We claim no priority beyond this observation, and none on the method.
+* The result needs a large ambient m. It **does not answer Wu's question** about the instance at ℵ₃ (MathOverflow 511508, Question 3).
 
-It gives a complete, self-contained proof of the huge-cardinal side in the size reading, in the form the formal statement `erdos_598` needs. Assume κ is huge with target λ, and force with the Lévy collapse Coll(ω₁, <κ). Then CH holds, κ = ℵ₂ = 𝔠⁺, and every colouring of the countable subsets of λ with ℵ₂ colours uses at most ℵ₁ colours on the countable subsets of some set of size ℵ₂. So `erdos_598` fails at m = λ.
+## Credit
 
-Together with Wu's theorem, this makes #598, read with "for every infinite m" as in Formal Conjectures and in Erdős (1987), independent of ZFC relative to a huge cardinal. The Erdős Problem a Day working report (28 July 2026) and Plasma record I1 for the negative side. The report names an argument "from assumptions below I1" as the missing piece, and a huge cardinal is below I1. That improvement is a matter of record, not of new mathematics.
-
-The lift needs no master condition. Each step is labelled as proved here, as a standard fact with a citation, or as a gap; the paper lists its gaps, which are only about attribution and citation numbers.
+* **Astra (OpenAI Codex)** found the proof idea and wrote the first draft of the supercompact argument.
+* **Claude Opus 5.5 (Anthropic)** agents rewrote every step, ran a blind referee pass and set up the CI.
+* **Javi Lopez** directed the work.
+* **M. Eskew and Y. Hayut** are the source of the reflection method.
+* **F. Wu** proved the 0^♯ side.
+* **R. Laver**, and **K. Kunen** and Laver with **M. Foreman**, gave the earlier huge-cardinal route, kept in the paper as Theorem C. Foreman's Corollary 63 (2002; author manuscript, pp. 17–18) uses the cardinality reading of the exponent. We know Laver's §4 only second-hand. **P. Komjáth**'s survey [The Erdős–Hajnal problem list](https://doi.org/10.1017/bsl.2025.1) records Laver's relation.
 
 ## Status of the checks
 
-* One hostile AI referee pass found no mathematical error and nine minor issues. Version 1.1 fixes all nine; the paper's revision note lists them.
-* **No human referee has checked this note.** Nothing here is formalised in Lean.
+* One blind AI referee pass on Astra's draft gave the verdict "correct", with six minor findings. Version 2.0 applies all six; the paper's revision note lists them.
+* **No human has verified the mathematics.** Nothing here is formalised in Lean.
+* Every step in the paper is labelled: proved here, standard (with a citation), or gap. The gaps concern attribution, citation numbers and an optional ℵ₄ variant. No mathematical step of the main theorems is left open.
 * The workflow only compiles the paper. It does not verify the mathematics. It fails on any LaTeX warning or unresolved reference and prints the PDF's SHA-256 in its log.
+
+## Versions
+
+* 2.0 (26 December 2026): the supercompact theorem (Theorems A and A′). The huge-cardinal proof of version 1.1 is kept as Theorem C.
+* 1.1 (26 December 2026): the huge-cardinal note, commit `bee175a`.
 
 ## Build
 
