@@ -33,7 +33,7 @@
 
 \title[Erd\H{o}s \#598 relative to a supercompact cardinal]{Erd\H{o}s Problem \#598 is independent of ZFC relative to a supercompact cardinal:\\ an adaptation of the Eskew--Hayut reflection argument}
 \author{Javi Lopez, with Astra (OpenAI Codex) and Claude Opus 5.5 (Anthropic)}
-\date{26 December 2026, version 2.0. Proof idea and first draft of the supercompact argument by Astra (OpenAI Codex); rewritten and checked by Claude agents. Not submitted anywhere; no human has verified it.}
+\date{26 December 2026, version 2.0. Proof idea and first draft of the supercompact argument by Astra (OpenAI Codex); rewritten and checked by Claude agents. No human has verified the mathematics.}
 
 \begin{document}
 
@@ -137,7 +137,7 @@ Theorem~A is proved in Section~\ref{sec:proofA} and Theorem~A$'$ in Section~\ref
 \begin{remark}[Scope]\label{rem:scope}
 \begin{enumerate}
 \item \emph{The hypothesis.} Theorem~A uses one $(2^\kappa)^+$-supercompact cardinal, that is, a $\kappa^{++}$-supercompact cardinal if $2^\kappa=\kappa^+$. In consistency strength this is far below a huge cardinal: if $\kappa$ is huge with target $\lambda$, then $\kappa$ is $\gamma$-supercompact for every $\gamma<\lambda$ (use $j''\gamma\in M$, which has size $\gamma<j(\kappa)$ in $M$), and $\lambda$ is inaccessible (Section~\ref{sec:huge}, (H3)), so $V_\lambda\models$ ``$\kappa$ is supercompact''. \STD{Kanamori, \S\S22 and 24, section numbers not checked}
-\item \emph{Subcompactness.} Eskew and Hayut note that subcompactness is level by level weaker than supercompactness: assuming GCH, a $\kappa^{++}$-supercompact cardinal is $(+2)$-subcompact, and the normal measure derived from the supercompact embedding concentrates on $(+2)$-subcompact cardinals \cite[p.~5, after Def.~16]{EH}. So under GCH, Theorem~A$'$ needs strictly less consistency strength than Theorem~A. Without GCH we make no comparison.
+\item \emph{Subcompactness.} Eskew and Hayut note that subcompactness is level by level weaker than supercompactness: assuming GCH, a $\kappa^{++}$-supercompact cardinal is $(+2)$-subcompact, and the normal measure derived from the supercompact embedding concentrates on $(+2)$-subcompact cardinals \cite[p.~5, after Def.~16]{EH}. Here is the resulting model comparison. The same measure concentrates on strongly inaccessible cardinals, since $\kappa$ is strongly inaccessible in the target $M$ of the embedding (any witness there to failure would contradict inaccessibility in $V$). Intersect the two measure-one sets and choose $\delta<\kappa$ in the intersection. Then $V_\kappa$ is a transitive model of $\mathrm{ZFC}+\mathrm{GCH}$ in which $\delta$ is strongly inaccessible and $(+2)$-subcompact. Indeed $\delta^{++}<\kappa$, and $V_\kappa$ computes all cardinals below $\kappa$ correctly. It contains $H(\delta^{++})$, all its subsets and all the smaller structures and embeddings witnessing Definition~\ref{def:sc}(2) for $\delta$, since these sets have rank below $\kappa$. Satisfaction for these set structures is absolute. Thus, under GCH, the hypothesis of Theorem~A provides a set model of the hypothesis of Theorem~A$'$. We make no comparison without GCH.
 \item \emph{Not the instance at $\aleph_3$.} The witness $m$ is a large ground-model cardinal, far above $\aleph_3$ in the extension. Theorems~A and~A$'$ say nothing about $\aleph_3\to[\aleph_2]^{\le\aleph_0}_{\aleph_2,\aleph_1}$. In particular they do \emph{not} answer Question~3 of Wu on MathOverflow 511508, which concerns the consistency strength of the two-subscript relation at that fixed triple of cardinals (our referee reads it as asking whether that instance lies below a supercompact cardinal). For \#598 in its universally quantified form, one failing $m$ is enough.
 \end{enumerate}
 \end{remark}
@@ -279,7 +279,7 @@ By \eqref{eq:hom}, $q$ forces that $\xi\mapsto\dot c_\eta(\check b_\xi)$ is stri
 \paragraph{Conclusion.} The counterassumption of Step~2 is false: some $\rho\in I$ has $\Vdash_{P_\rho}\mathrm{CH}\wedge\Bd(\check m,\aleph_2)$. By Lemma~\ref{lem:col} and the remark after Definition~\ref{def:sc}, $P_\rho$ also forces $\cc^+=\aleph_2$ and $\check m\to[\aleph_2]^{\le\aleph_0}_{\aleph_2,\aleph_1}$; a bounded colour set omits a colour, so $\neg\Col(m)$ holds there. A colouring into any other set of size $\cc^+$ is handled by composing with a bijection onto $\aleph_2$. This proves Theorem~A. \qed
 
 \begin{remark}[Where the hypothesis is used]\label{rem:whereA}
-The full closure ${}^mM\subseteq M$ is used twice: for $u=j''m\in M$ with $M\models|u|=m$ (Step~5), and for $M$ to compute $(2^\kappa)^+=m$ (Step~4), so that the target cardinal at the index $\kappa$ equals the size of $u$. The choice $m=(2^\kappa)^+$ is what lets Erd\H{o}s--Rado run with $\kappa$ colours in ZFC (Step~9). Countable closure of the collapse is what makes the inputs $a_\xi$ ground-model sets of $M$ (Lemma~\ref{lem:sel}), and the critical point above $\omega_1$ is what makes their preimages map pointwise (Step~7). These are the two points where a countable exponent replaces the finite one of \cite{EH}.
+The full closure ${}^mM\subseteq M$ is used twice: for $u=j''m\in M$ with $M\models|u|=m$ (Step~5), and for $M$ to compute $(2^\kappa)^+=m$ (Step~4), so that the target cardinal at the index $\kappa$ equals the size of $u$. The choice $m=(2^\kappa)^+$ is what lets Erd\H{o}s--Rado run with $\kappa$ colours in ZFC (Step~9). Countable closure of the collapse is what makes the inputs $a_\xi$ ground-model sets of $M$ (Lemma~\ref{lem:sel}), and $\crit(j)>\omega$ suffices to map their countable preimages pointwise (Step~7). These are the two points where a countable exponent replaces the finite one of \cite{EH}.
 \end{remark}
 
 \section{Proof of Theorem A\texorpdfstring{$'$}{'} (subcompactness)}\label{sec:proofAp}
@@ -324,7 +324,7 @@ Astra's draft also sketches a two-factor variant, closer to \cite[Thm.~17]{EH}: 
 
 \subsection*{Changed}
 \begin{enumerate}
-\item \emph{Countable exponent.} \cite{EH} colour finite sets, which are automatically ground-model sets and are mapped pointwise by any elementary embedding. For countable sets we need the $\sigma$-closure of the collapse, so that the decided inputs $a_\xi$ are ground-model sets (Lemma~\ref{lem:sel}), and a critical point above $\omega_1$, so that $j(b)=j''b$ for countable $b$ (Lemma~\ref{lem:emb}(d), Step~4$'$).
+\item \emph{Countable exponent.} \cite{EH} colour finite sets, which are automatically ground-model sets and are mapped pointwise by any elementary embedding. For countable sets we need the $\sigma$-closure of the collapse, so that the decided inputs $a_\xi$ are ground-model sets (Lemma~\ref{lem:sel}), and for $j(b)=j''b$ on countable $b$ a critical point above $\omega$ suffices (Lemma~\ref{lem:emb}(d), Step~4$'$).
 \item \emph{Colours below the critical point.} Our colourings take values in $\lambda_\rho=(2^\rho)^+$, which becomes $\aleph_2=\cc^+$, and the witnesses $(\eta,q)$ coloured in Steps~9 and~7$'$ lie below the critical point, so that $j$ fixes them. Only the comparisons are reflected, never particular values in the target model.
 \item \emph{No GCH.} Taking $m=(2^\kappa)^+$ and $\lambda_\rho=(2^\rho)^+$ lets Erd\H{o}s--Rado run in ZFC; \cite{EH} assume GCH throughout their Section~3. The hypothesis is the local $(2^\kappa)^+$-supercompactness of Definition~\ref{def:sc}(1).
 \item \emph{One collapse.} \cite{EH} need the second factor $\Col(\rho^{++},\kappa)$ to bring the ambient cardinal down to $\mu^{+3}$. Problem \#598 lets us choose $m$, so a single collapse $\Col(\omega_1,2^\rho)$ suffices, and one common condition already exists in the target model (Step~6).
@@ -355,7 +355,7 @@ Let $\mu=\cc^+$ and $\lambda=|m|$; then $\lambda\ge\mu$ by Lemma~\ref{lem:basic}
 
 By the condensation lemma the transitive collapse of $N$ is $L_\alpha$ for some $\alpha$ \STD{Jech 2003, Ch.~13, Condensation Lemma}, and $|\alpha|=|L_\alpha|=\mu$, so $\alpha\ge\mu$. The ordinal $\alpha$ is a limit: $L_\lambda$ has no largest ordinal, $N\prec L_\lambda$ inherits this, and so does $L_\alpha\cong N$. The inverse collapse $\pi:L_\alpha\to L_\lambda$ is elementary. If $\pi(\beta)=\beta$ for all $\beta<\mu$, then $\mu\subseteq\ran\pi=N$, a contradiction; so $\delta=\crit(\pi)<\mu=|\alpha|$.
 
-Now apply Kunen's criterion: \emph{if $\alpha$ is a limit ordinal and $\pi:L_\alpha\to L_\beta$ is elementary with $\crit(\pi)<|\alpha|$, then $0^\sharp$ exists.} \STD{Kunen. This local form is the one used in the classical proof that Chang's conjecture implies $0^\sharp$, which Foreman sketches in \cite[p.~253]{Fo15}: the inverse collapse of $N\prec L_{\omega_2}$ yields an $L$-ultrafilter on its critical point, and hence $0^\sharp$. Jech 2003, Thm.~18.20 is the global form: $0^\sharp$ exists iff there is a nontrivial elementary $j:L\to L$. We did not check a book theorem number for the local form.} The consequence uses Lemma~\ref{lem:basic}(2) and $L\models\neg\exists0^\sharp$.
+Now apply Kunen's criterion: \emph{if $\alpha$ is a limit ordinal and $\pi:L_\alpha\to L_\beta$ is elementary with $\crit(\pi)<|\alpha|$, then $0^\sharp$ exists.} \STD{See \cite[Thm.~18.27]{Jech}, which does not require the limit assumption. This local form is the one used in the classical proof that Chang's conjecture implies $0^\sharp$, which Foreman sketches in \cite[p.~253]{Fo15}: the inverse collapse of $N\prec L_{\omega_2}$ yields an $L$-ultrafilter on its critical point, and hence $0^\sharp$. Jech 2003, Thm.~18.20 is the global form: $0^\sharp$ exists iff there is a nontrivial elementary $j:L\to L$.} The consequence uses Lemma~\ref{lem:basic}(2) and $L\models\neg\exists0^\sharp$.
 \end{proof}
 
 \section{Independence, and the Lean reading}\label{sec:ind}
@@ -496,7 +496,7 @@ Let $\theta$ be a large regular cardinal and $c:[\lambda]^{\le\aleph_0}\to\omega
 \subsection*{List of gaps}
 \begin{itemize}
 \item[G1] (attribution, not mathematics) Laver's \S4 statement and the meaning of its exponent are second-hand (Plasma card, Komj\'ath via Wu) and unconfirmed in print. No theorem here depends on it.
-\item[G2] (citations) Theorem and section numbers marked as not checked were not checked against the books. Kunen's local criterion is cited without a book theorem number.
+\item[G2] (citations) Theorem and section numbers marked as not checked were not checked against the books.
 \item[G3] (scope) The $\aleph_4$ variant of Remark~\ref{rem:aleph4} is only sketched.
 \item[G4] (verification) Theorems~A and~A$'$ have had one blind AI referee pass (verdict: correct, six minor findings, all applied in this version). No human has checked them.
 \end{itemize}
