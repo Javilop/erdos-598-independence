@@ -1,0 +1,279 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Erdos Problem 598 is independent of ZFC relative to a huge cardinal},pdfauthor={Javi Lopez, with Claude Opus 5.5 (Anthropic)}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Col}{\mathrm{Col}}
+\newcommand{\Coll}{\mathrm{Coll}}
+\newcommand{\cc}{\mathfrak{c}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\PROVED}{\textup{\textsc{[proved]}}}
+\newcommand{\STD}[1]{\textup{\textsc{[standard:}} #1\textup{\textsc{]}}}
+\newcommand{\GAP}[1]{\textup{\textsc{[gap:}} #1\textup{\textsc{]}}}
+
+\title[Erd\H{o}s \#598 relative to a huge cardinal]{Erd\H{o}s Problem \#598 is independent of ZFC relative to a huge cardinal:\\ a complete proof of the huge-cardinal side, after Laver, Kunen, Foreman and Wu}
+\author{Javi Lopez, with Claude Opus 5.5 (Anthropic)}
+\date{26 December 2026, version 1.1 (revised after one AI referee pass). Not submitted anywhere; no human referee has checked it.}
+
+\begin{document}
+
+\begin{abstract}
+\emph{Credit.} The ideas are not ours, and no new theorem is claimed. The negative side of Erd\H{o}s Problem \#598 from a huge cardinal goes back to R.~Laver (1982, \S4), whose relation $\aleph_3\to[\aleph_2]^{\aleph_0}_{\aleph_2,\aleph_1}$ is recorded in P.~Komj\'ath's 2025 survey of the Erd\H{o}s--Hajnal problem list (we know Laver's statement only as reported by Komj\'ath, by F.~Wu and by the Plasma library). A second route is the Kunen--Laver model of $(\omega_3,\omega_2)\twoheadrightarrow(\omega_2,\omega_1)$ combined with M.~Foreman's theorem (2002) that, under CH, this Chang property is equivalent to $\omega_3\to[\omega_2]^{\omega}_{\omega_2}$; both are restated in Foreman's open-access survey (2015). The positive side, that a negative instance implies $0^\sharp$, is Wu's (MathOverflow 511508, May 2026). Wu's answer left open whether Laver's exponent counts subsets of \emph{size} $\aleph_0$ (the reading \#598 needs) or of \emph{order type} $\omega$; the same question applies to Foreman's exponent.
+
+\emph{What this note does.} Erd\H{o}s Problem \#598 asks whether, for every infinite cardinal $m$, the countable subsets of $m$ can be coloured with $\cc^+=(2^{\aleph_0})^+$ colours so that every subset of $m$ of size $\cc^+$ contains countable subsets of every colour. We give a complete, self-contained proof of the huge-cardinal side in the size reading: after the L\'evy collapse $\Coll(\omega_1,{<}\kappa)$ of a huge cardinal $\kappa$ with target $\lambda$, CH holds, $\kappa=\aleph_2=\cc^+$, and every colouring $c:[\lambda]^{\le\aleph_0}\to\aleph_2$ is bounded below $\aleph_2$ on all countable subsets of some $X\in[\lambda]^{\aleph_2}$. With Wu's theorem this shows that the problem, in the universally quantified form used by Formal Conjectures and by Erd\H{o}s (1987), is independent of ZFC relative to $\mathrm{Con}(\mathrm{ZFC}+\exists\text{ huge})$. The hypothesis recorded on Erd\H{o}s Problem a Day and on Plasma for the negative side is I1; the argument here needs only a huge cardinal, which closes the gap that the Erd\H{o}s Problem a Day working report names. That improvement is a matter of record, not of new mathematics.
+\end{abstract}
+
+\maketitle
+
+\section*{Labels}
+Every step carries one of three labels.
+\PROVED: proved in full here.
+\STD{ref}: a standard fact, with a citation. Where we could not check a theorem number against the book, the citation says so.
+\GAP{...}: something not established here.
+
+\section{The problem and its formal statement}
+
+\subsection{Notation}
+For a set $A$: $[A]^{\le\aleph_0}$ is the set of countable subsets of $A$, finite ones included; $[A]^{\aleph_0}$ is the set of countably infinite subsets; $[A]^{\mu}$ is the set of subsets of cardinality $\mu$; $[A]^{<\omega}$ is the set of finite subsets. For a set $A$ of ordinals, $[A]^{\otp\omega}$ is the set of subsets of order type $\omega$. We never use the bare exponent $\omega$ for a cardinality, except when quoting other authors. Cardinals are initial ordinals. Throughout, $\cc^+=(2^{\aleph_0})^+$, a regular uncountable cardinal.
+
+\begin{definition}\label{def:rel}
+Let $\tau$ be one of $<\omega$, $\aleph_0$, $\le\aleph_0$, $\otp\omega$, and let $\lambda\ge\kappa$ and $\nu<\mu$ be cardinals.
+\begin{itemize}
+\item $\lambda\to[\kappa]^\tau_{\mu,\nu}$ means: for every $c:[\lambda]^\tau\to\mu$ there is $X\in[\lambda]^\kappa$ with $|c''[X]^\tau|\le\nu$.
+\item $\lambda\to[\kappa]^\tau_{\mu}$ means: for every $c:[\lambda]^\tau\to\mu$ there is $X\in[\lambda]^\kappa$ with $c''[X]^\tau\ne\mu$.
+\end{itemize}
+Clearly $\lambda\to[\kappa]^\tau_{\mu,\nu}$ implies $\lambda\to[\kappa]^\tau_\mu$. For an infinite set $m$:
+\begin{itemize}
+\item $\Col(m)$: there is $c:[m]^{\le\aleph_0}\to\cc^+$ with $c''[X]^{\le\aleph_0}=\cc^+$ for every $X\in[m]^{\cc^+}$. Thus $\neg\Col(m)$ is $|m|\to[\cc^+]^{\le\aleph_0}_{\cc^+}$.
+\item $\Col^{\aleph_0}(m)$: the same with $[m]^{\aleph_0}$ and $[X]^{\aleph_0}$. Thus $\neg\Col^{\aleph_0}(m)$ is $|m|\to[\cc^+]^{\aleph_0}_{\cc^+}$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}\label{lem:basic} \PROVED
+\begin{enumerate}
+\item $\Col(m)$ and $\Col^{\aleph_0}(m)$ depend only on $|m|$, and hold vacuously if $|m|<\cc^+$.
+\item $\Col(m)\iff\Col^{\aleph_0}(m)$.
+\item If $|m|\le|m'|$ and $\Col(m')$, then $\Col(m)$. So failure is upward monotone.
+\item (Size versus order type.) $\lambda\to[\kappa]^{\aleph_0}_{\mu,\nu}$ implies $\lambda\to[\kappa]^{\otp\omega}_{\mu,\nu}$, and likewise with one subscript.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Transport colourings along a bijection. If $|m|<\cc^+$ there is no $X\in[m]^{\cc^+}$, so any function works.
+
+(2) ($\Leftarrow$) Extend a witness $c$ for $\Col^{\aleph_0}(m)$ arbitrarily to finite sets; then $c''[X]^{\le\aleph_0}\supseteq c''[X]^{\aleph_0}=\cc^+$. ($\Rightarrow$) Take $m$ to be a cardinal, and let $c$ witness $\Col(m)$. For $a\in[m]^{\aleph_0}$ let $b_a$ be the set of the first $\omega$ points of $a$ and put $c'(a)=c(a\setminus b_a)$. Let $X\in[m]^{\cc^+}$, let $b$ be the first $\omega$ points of $X$, and let $T=X\setminus(\sup b+1)$; $|T|=\cc^+$ because $X\cap(\sup b+1)$ is countable. Given $\xi<\cc^+$, pick $s\in[T]^{\le\aleph_0}$ with $c(s)=\xi$. Then $a=b\cup s\in[X]^{\aleph_0}$, $b_a=b$ because every point of $s$ is above $\sup b$, and $c'(a)=c(s)=\xi$. So $c'$ witnesses $\Col^{\aleph_0}(m)$.
+
+(3) If $e:m\to m'$ is injective and $c'$ witnesses $\Col(m')$, then $c(a)=c'(e''a)$ witnesses $\Col(m)$: for $X\in[m]^{\cc^+}$, $e''X\in[m']^{\cc^+}$ and $a\mapsto e''a$ is a bijection from $[X]^{\le\aleph_0}$ onto $[e''X]^{\le\aleph_0}$.
+
+(4) Given $c:[\lambda]^{\otp\omega}\to\mu$, extend it arbitrarily to $c':[\lambda]^{\aleph_0}\to\mu$. If $|c'{}''[X]^{\aleph_0}|\le\nu$, then $|c''[X]^{\otp\omega}|\le\nu$, since $[X]^{\otp\omega}\subseteq[X]^{\aleph_0}$.
+\end{proof}
+
+So the size form of the relation is the stronger one. We do not know whether the order-type form implies it; \#598 needs the size form, by item (2) and the definition of $\Col$.
+
+\subsection{The statement in Formal Conjectures and on EPAD}
+The Formal Conjectures file \texttt{FormalConjectures/ErdosProblems/598.lean} (google-deepmind/formal-conjectures, last changed by commit \texttt{7db2ea3b91}, 14 Oct 2026; the quantifier over $m$ was moved inside by commit \texttt{dd2864c562}, 12 Sep 2026) states, in mathematical notation:
+\begin{align*}
+\texttt{erdos\_598}:\ &\forall (m:\texttt{Type*})\,[\texttt{Infinite}\ m],\ \exists\, c:\{s:\texttt{Set}\ m\ /\!/\ s.\texttt{Countable}\}\to\kappa.\texttt{out},\\
+&\forall X:\texttt{Set}\ m,\ \#X=\kappa\ \to\ c''\{s\mid s.1\subseteq X\}=\texttt{Set.univ},
+\end{align*}
+with $\kappa=\mathrm{succ}(2^{\aleph_0})$. Here \texttt{Set.Countable} includes finite sets, and $\kappa$\texttt{.out} is a type of cardinality $\cc^+$. Erd\H{o}s Problem a Day (EPAD) displays exactly this statement (page \texttt{/problem/598}, read 26 Dec 2026: status OPEN, the site's own working report of 28 Jul 2026, labelled PARTIAL). Read in ZFC, the statement is
+\[
+\Phi_{598}:\qquad \forall m\ \bigl(m\text{ infinite}\ \Rightarrow\ \Col(m)\bigr).
+\]
+Erd\H{o}s's own wording (Problem 8 of \emph{Some problems on finite and infinite graphs}, Contemp.\ Math.\ 65, 1987) also says ``for every infinite $m$''. If $m$ is fixed, then for $m\le\cc^+$ the answer is yes in ZFC (Chojecki's note, Prop.~2.1; EPAD report, Prop.~3.1 and Thm.~3.4), so the fixed-$m$ reading has no uniform answer, and the meaningful reading is $\Phi_{598}$.
+
+$\neg\Phi_{598}$ says: there is an infinite $m$ such that for every $c:[m]^{\le\aleph_0}\to\cc^+$ some $X\in[m]^{\cc^+}$ has $c''[X]^{\le\aleph_0}\ne\cc^+$. Theorem~A gives exactly this, with $m=\lambda$.
+
+\section{The negative side from a huge cardinal}
+
+\subsection{Hypothesis}
+$\kappa$ is \emph{huge with target $\lambda$}: there is an elementary embedding $j:V\to M$, $M$ transitive, $\crit(j)=\kappa$, $j(\kappa)=\lambda$, and ${}^{\lambda}M\subseteq M$. \STD{Kanamori, \emph{The Higher Infinite}, \S24 (definition of huge and its formulation by a normal fine ultrafilter on $[\lambda]^\kappa$, which makes $j$ a definable class); section number consistent with the book's chapter summary} We use these consequences.
+\begin{enumerate}
+\item[(H1)] $\kappa$ is inaccessible. \PROVED{} $\kappa>\omega$ because $j(\omega)=\omega$. \emph{Regular:} if $f:\mu\to\kappa$ with $\mu<\kappa$ were cofinal, then $j(f)=f$ (for $\xi<\mu=j(\mu)$, $j(f)(\xi)=j(f(\xi))=f(\xi)$), so by elementarity $f$ would be cofinal in $j(\kappa)>\kappa$, which is absurd. \emph{Strong limit:} suppose $\langle A_\xi:\xi<\kappa\rangle$ are distinct subsets of some $\mu<\kappa$, and let $\langle A'_\xi:\xi<j(\kappa)\rangle=j(\langle A_\xi:\xi<\kappa\rangle)$. For $\xi<\kappa$, $A'_\xi=j(A_\xi)=A_\xi$, because $A_\xi\subseteq\mu$ and $j$ is the identity below $\kappa$. Let $B=A'_\kappa\subseteq\mu$, so $j(B)=B$. If $B=A_\xi$ for some $\xi<\kappa$, then $A'_\xi=A'_\kappa$, contradicting distinctness in $M$. Otherwise $S=\{\xi<\kappa:A_\xi=B\}=\emptyset$, yet $\kappa\in\{\xi<j(\kappa):A'_\xi=B\}=j(S)$, which is absurd.
+\item[(H2)] ${}^{\omega}M\subseteq M$ and $j\restriction\lambda\in M$, hence $j''\lambda\in M$. \PROVED{} (Immediate from ${}^\lambda M\subseteq M$.)
+\item[(H3)] $\lambda$ is inaccessible in $M$ and in $V$. \PROVED{} In $M$ by (H1) and elementarity. In $V$: let $\mu<\lambda$. Every subset of $\mu$ and every function from $\mu$ to $\lambda$ is a $\mu$-sequence of elements of $M$, so lies in $M$. Hence a cofinal $f:\mu\to\lambda$ in $V$ would lie in $M$, contradicting $M\models$ ``$\lambda$ is regular''. Also $\mathcal P(\mu)^M=\mathcal P(\mu)$, and a bijection in $M$ between $\mathcal P(\mu)$ and $(2^\mu)^M$ is also in $V$, so $2^\mu\le(2^\mu)^M<\lambda$. Finally $\lambda>\kappa>\omega$.
+\item[(H4)] For a countable set $x$ of ordinals, $j(x)=j''x$; for ordinals $\alpha<\kappa$, $j(\alpha)=\alpha$. \PROVED{} (Enumerate $x$ by $f:\omega\to x$; $j(f)(n)=j(f(n))$ because $j(n)=n$.)
+\end{enumerate}
+
+\subsection{The forcing: the L\'evy collapse}
+Let $P=\Coll(\omega_1,{<}\kappa)$ be the \emph{L\'evy collapse} with countable conditions: $p\in P$ iff $p$ is a countable function, $\dom p\subseteq\kappa\times\omega_1$, and $p(\alpha,\xi)<\alpha$ for all $(\alpha,\xi)\in\dom p$; stronger means larger. (It is not a Silver collapse and not Kunen's universal collapse; no second stage collapsing $\lambda$ is used.) We say a forcing is \emph{$\sigma$-closed} if every descending $\omega$-sequence of conditions has a lower bound; in Jech's terminology this is ``$\aleph_1$-closed''. For $\kappa$ inaccessible:
+\begin{itemize}
+\item[(L1)] $P$ is $\sigma$-closed: the union of a descending $\omega$-sequence is a condition. Also $|P|=\kappa^{\aleph_0}=\kappa$. \PROVED
+\item[(L2)] $P$ is $\kappa$-c.c., and $\Vdash_P\kappa=\omega_2$. \STD{Jech, \emph{Set Theory} (3rd millennium ed., 2003), Thm.~15.22 (the L\'evy collapse); this number is the one cited for these properties in several papers, not checked against the book}
+\item[(L3)] A $\sigma$-closed forcing adds no new $\omega$-sequences of ground-model elements. \STD{Jech 2003, Def.~15.7 ($\kappa$-closed), Lemma~15.8 ($\kappa$-closed implies $\kappa$-distributive) and Thm.~15.6 ($\kappa$-distributive forcing adds no new functions from $\kappa$ to $V$), applied with $\aleph_1$-closed and $\omega$-sequences; numbers identified from search snippets, not checked against the book}
+\end{itemize}
+
+Let $G$ be $P$-generic over $V$.
+
+\paragraph{Step A1 (the model $V[G]$).} \PROVED{} from (L1)--(L3) and (H3).
+By (L3), $V[G]$ has no new reals and no new countable sets of ordinals. The set of reals of $V$ has size $(2^{\aleph_0})^V<\kappa$ in $V$; every $\alpha<\kappa$ has size $\le\aleph_1$ in $V[G]$ (the generic function $\bigcup G$ maps $\omega_1$ onto $\alpha$ at coordinate $\alpha$, by density). So $V[G]\models$ CH. By (L2), $\kappa=\omega_2^{V[G]}$. Hence in $V[G]$: $\cc^+=\aleph_2=\kappa$.
+Moreover $\lambda$ is inaccessible in $V[G]$. Since $|P|=\kappa$, $P$ has the $\kappa^+$-c.c., so it preserves cofinalities $\ge\kappa^+$, and $\lambda$, regular in $V$ by (H3), stays regular. For $\mu<\lambda$, every subset of $\mu$ in $V[G]$ has a nice name, that is, a function from $\mu$ to antichains of $P$; in $V$ there are at most $(2^\kappa)^\mu<\lambda$ of them, by (H3). (This clause is not used by the colouring argument below.)
+
+\paragraph{Step A2 (the image of $P$).} \PROVED.
+By elementarity, $j(P)=\Coll(\omega_1,{<}\lambda)^M$ (note $j(\omega_1)=\omega_1$ since $\crit(j)=\kappa>\omega_1$). Every countable partial function from $\lambda\times\omega_1$ to $\lambda$ lies in $M$ by (H2). Hence $j(P)=\Coll(\omega_1,{<}\lambda)^V=:R$.
+
+\paragraph{Step A3 (factorisation).} \PROVED.
+Let $Q=\{r\in R:\dom r\subseteq[\kappa,\lambda)\times\omega_1\}$. The map $r\mapsto(r\restriction(\kappa\times\omega_1),\,r\restriction([\kappa,\lambda)\times\omega_1))$ is an isomorphism $R\cong P\times Q$: it is order preserving in both directions, and it is onto because the union of two countable functions with disjoint domains, each satisfying $p(\alpha,\xi)<\alpha$, is again in $R$.
+
+\paragraph{Step A4 (the tail generic).} \PROVED{} modulo \STD{product lemma: Jech 2003, Lemma~15.9}.
+By (L3), $Q^{V[G]}=Q$ (the same countable functions), and $Q$ is $\sigma$-closed in $V[G]$ (a descending $\omega$-sequence of $Q$ in $V[G]$ lies in $V$ by (L3), and its union is in $Q$). Let $H$ be $Q$-generic over $V[G]$. By the product lemma, $G\times H$ is $(P\times Q)$-generic over $V$; let $G^*\subseteq R$ be its image under Step A3. Every dense subset of $R$ that lies in $M$ lies in $V$, so $G^*$ is $R$-generic over $M$, and $R=j(P)$.
+
+\paragraph{Step A5 (no master condition is needed).} \PROVED.
+For $p\in P$, $p$ is a countable set of triples of ordinals below $\kappa$, so by (H4) $j(p)=j''p=p$. Under Step A3, $p$ corresponds to $(p,\emptyset)$, and $p\in G$ gives $(p,\emptyset)\in G\times H$. Hence $j''G\subseteq G^*$.
+
+\paragraph{Step A6 (the lift).} \PROVED{} modulo \STD{Silver's lifting criterion: Cummings, \emph{Iterated forcing and elementary embeddings}, Handbook of Set Theory (2010), Prop.~9.1}.
+By Steps A4--A5, $j$ extends to an elementary $j^+:V[G]\to M[G^*]$, $j^+(\tau^G)=j(\tau)^{G^*}$, a class of $V[G][H]$. It extends $j$, so $\crit(j^+)=\kappa$ and $j^+(\kappa)=\lambda$. By elementarity and Step A1, $M[G^*]\models\lambda=j^+(\kappa)=\omega_2$.
+
+\paragraph{Step A7 (the witness set).} \PROVED.
+Let $Y=j''\lambda$. By (H2), $Y\in M\subseteq M[G^*]$. $Y\subseteq j(\lambda)$ and $Y$ has order type $\lambda$, which is a cardinal ($=\omega_2$) in $M[G^*]$. Hence $M[G^*]\models Y\in[j^+(\lambda)]^{j^+(\kappa)}$. (This is where the colouring argument uses the full closure ${}^\lambda M\subseteq M$, through (H2); elsewhere it needs only ${}^\omega M\subseteq M$. The side claim (H3) also uses the full closure, but the colouring argument does not need $\lambda$ to be inaccessible in $V$, or even a cardinal there.)
+
+\paragraph{Step A8 (countable subsets of $Y$ come from $V[G]$).} \PROVED{} from (L3) applied to $Q$ in $V[G]$.
+Let $s\in M[G^*]$ with $M[G^*]\models s\in[Y]^{\le\aleph_0}$. Then $s$ is countable in $V[G][H]$. Put $t=\{\alpha<\lambda: j(\alpha)\in s\}$; $t\in V[G][H]$ because $j\restriction\lambda\in V$, and $t$ is a countable set of ordinals. Since $Q$ is $\sigma$-closed in $V[G]$, $t\in V[G]$, so $t\in([\lambda]^{\le\aleph_0})^{V[G]}$. If $t=\emptyset$ then $s=\emptyset=j^+(t)$. Otherwise take $f:\omega\to t$ onto, $f\in V[G]$. Then $j^+(f):\omega\to j(\lambda)$ and $j^+(f)(n)=j^+(f(n))=j(f(n))$, so $j^+(t)=\ran j^+(f)=j''t=s$, the last equality because $s\subseteq Y=j''\lambda$.
+
+\paragraph{Step A9 (all colours on $Y$ are old and small).} \PROVED.
+Fix $c\in V[G]$, $c:[\lambda]^{\le\aleph_0}\to\kappa$. For $s$ and $t$ as in Step A8, $s\in\dom j^+(c)$ and
+\[
+j^+(c)(s)=j^+(c)(j^+(t))=j^+(c(t))=c(t)<\kappa,
+\]
+since $c(t)$ is an ordinal below $\crit(j^+)$. Hence $M[G^*]\models j^+(c)''[Y]^{\le\aleph_0}\subseteq\kappa$, and $\kappa<\lambda=j^+(\kappa)$.
+
+\paragraph{Step A10 (pull back).} \PROVED.
+So $M[G^*]\models\exists X\in[j^+(\lambda)]^{j^+(\kappa)}\ \exists\xi<j^+(\kappa)\ \ j^+(c)''[X]^{\le\aleph_0}\subseteq\xi$ (witnesses $Y$ and $\xi=\kappa$). By elementarity of $j^+$, $V[G]\models\exists X\in[\lambda]^{\kappa}\ \exists\xi<\kappa\ \ c''[X]^{\le\aleph_0}\subseteq\xi$.
+
+\begin{theoremA}
+If $\kappa$ is huge with target $\lambda$ and $G$ is $\Coll(\omega_1,{<}\kappa)$-generic, then in $V[G]$: CH holds, $\cc^+=\aleph_2=\kappa$, $\lambda$ is inaccessible, and for every $c:[\lambda]^{\le\aleph_0}\to\aleph_2$ there are $X\in[\lambda]^{\aleph_2}$ and $\xi<\aleph_2$ with $c''[X]^{\le\aleph_0}\subseteq\xi$. In particular $\lambda\to[\aleph_2]^{\tau}_{\aleph_2,\aleph_1}$ for each of the exponents $\tau$ listed in Definition~\ref{def:rel} other than ${<}\omega$, namely $\le\aleph_0$, $\aleph_0$ and $\otp\omega$; so $\neg\Col(m)$ and $\neg\Col^{\aleph_0}(m)$ hold for every $m$ with $|m|\ge\lambda$, and $\neg\Phi_{598}$ holds.
+\end{theoremA}
+\begin{proof}
+Steps A1--A10 give the bounded-colour statement for $[\lambda]^{\le\aleph_0}$. A colouring of $[\lambda]^{\aleph_0}$ or of $[\lambda]^{\otp\omega}$ extends to $[\lambda]^{\le\aleph_0}$, and $c''[X]^\tau\subseteq c''[X]^{\le\aleph_0}$. A colour set contained in some $\xi<\aleph_2$ has size $\le\aleph_1$ and misses every colour in $[\xi,\aleph_2)$. Monotonicity is Lemma~\ref{lem:basic}(3).
+\end{proof}
+
+\begin{remark}[What the proof uses, adversarially]\label{rem:adv}
+\begin{enumerate}
+\item \emph{Chain condition and cardinals.} Only $V[G]$'s cardinal structure matters: the $\kappa$-c.c.\ of $P$ (so $\kappa=\omega_2$) and $\sigma$-closure (so CH and no new countable sets). Nothing is claimed about cardinals of $V[G][H]$; there $\lambda$ is collapsed to $\aleph_2$ and $\kappa$ to $\aleph_1$, which is harmless since $V[G][H]$ only hosts the embedding.
+\item \emph{The lift is trivial} because conditions of $P$ are countable and lie below $\kappa$, so $j$ fixes them pointwise and $j(P)$ splits as $P\times Q$ inside $V$. This is the classical Silver--Kunen argument for small collapses; there is no master condition, and no Silver or Easton-support iteration.
+\item \emph{Why the target is $\omega_2$, not $\omega_1$.} Step A8 needs $Q$ to be $\sigma$-closed in $V[G]$. With the analogous collapse making $\kappa=\omega_1$ (for example $\Coll(\omega,{<}\kappa)$; Kunen himself used a universal collapse), the tail $\Coll(\omega,[\kappa,\lambda))$ adds new countable sets of ordinals and Step A8 fails.
+\item \emph{Why this proof uses hugeness.} Step A7 needs $j''\lambda\in M$ with $M[G^*]\models|j''\lambda|=j(\kappa)$. With only ${}^{<\lambda}M\subseteq M$ (almost huge), or with $j(\kappa)>\lambda$ ($\lambda$-supercompact), the available sets $j''\theta$ have size $<j(\kappa)=\omega_2^{M[G^*]}$. This explains why \emph{this proof} needs ${}^\lambda M\subseteq M$; it does not show that weaker hypotheses fail.
+\item \emph{Size and order type.} Theorem~A gives the size form, hence also the order-type form by Lemma~\ref{lem:basic}(4).
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Laver's version at $\aleph_3$, as reported]
+Laver's paper constructs an $(\aleph_2,\aleph_2,\aleph_0)$-saturated ideal on $\omega_1$, in a model where $\kappa$ becomes $\omega_1$ and $\lambda$ becomes $\omega_2$. According to the sources below, its \S4 works in a \emph{variant} model with $\kappa=\aleph_2$ and $\lambda=\aleph_3$, where $\lambda$ is collapsed by a second, $\kappa$-closed and $\lambda$-c.c.\ stage; such a stage needs a master-condition argument, and the relation obtained is at $m=\aleph_3$. Theorem~A avoids the second stage at the price of taking $m=\lambda$ inaccessible. For \#598 any $m$ suffices. \GAP{We have not read Laver's paper (paywalled). The statement ``$\aleph_3\to[\aleph_2]^{\aleph_0}_{\aleph_2,\aleph_1}$ in a variant model with $\kappa=\aleph_2$, $\lambda=\aleph_3$'' is taken from the Plasma library card \texttt{laver\_1982\_saturated\_ideal\_omega1} (read from page images by Plasma), from Komj\'ath's survey as quoted in Wu's MathOverflow question 511508, and from that question. We have not checked that CH holds in that model or that its exponent means cardinality, and nothing here relies on either.}
+\end{remark}
+
+\section{The positive side (Wu), re-proved}
+
+\begin{lemma}[finite exponents]\label{lem:B1} \PROVED{} (as in EPAD report, Lemma~5.1)
+Let $\mu$ be uncountable and $\lambda\ge\mu$. If $\lambda\to[\mu]^{\aleph_0}_\mu$ then $\lambda\to[\mu]^{<\omega}_\mu$.
+\end{lemma}
+\begin{proof}
+Suppose $g:[\lambda]^{<\omega}\to\mu$ has $g''[X]^{<\omega}=\mu$ for all $X\in[\lambda]^\mu$. For $a\in[\lambda]^{\aleph_0}$ with $\otp(a)=\omega+n$ ($n<\omega$), let $F(a)=g(\text{the last $n$ points of $a$})$; otherwise $F(a)=0$. Given $X\in[\lambda]^\mu$, let $b$ be the first $\omega$ points of $X$ and $T=X\setminus(\sup b+1)$; $|T|=\mu$ since $\mu>\aleph_0$. For $\xi<\mu$ pick $t\in[T]^{<\omega}$ with $g(t)=\xi$. Then $b\cup t\subseteq X$ has order type $\omega+|t|$ with last $|t|$ points $t$, so $F(b\cup t)=\xi$. Thus $F$ witnesses $\lambda\not\to[\mu]^{\aleph_0}_\mu$.
+\end{proof}
+
+\begin{lemma}[elementary substructures]\label{lem:B2} \PROVED{} (our own write-up of the standard Skolem-hull argument; cf.\ EPAD report Lemma~5.2)
+Let $\mu$ be uncountable with $\mu^{<\omega}=\mu$, $\lambda\ge\mu$, and $\lambda\to[\mu]^{<\omega}_\mu$. Let $\mathfrak A$ be a structure in a countable language with universe of size $\lambda$, and $P$ a subset of the universe of size $\mu$. Then there is $N\prec\mathfrak A$ with $|N|=\mu$ and $P\not\subseteq N$.
+\end{lemma}
+\begin{proof}
+We may take the universe to be the ordinal $\lambda$. Expand $\mathfrak A$ by Skolem functions (countable language still) and list the Skolem terms as $\tau_k(x_1,\dots,x_{r_k})$, $k<\omega$. Fix a bijection $e:P\to\mu$, and choose integers $1\le N_0<N_1<\cdots$ with $N_k\ge r_k$. Define $g:[\lambda]^{<\omega}\to\mu$: if $|s|=N_k$, let $s_1<\dots<s_{r_k}$ be the last $r_k$ points of $s$ and put $g(s)=e(\tau_k(s_1,\dots,s_{r_k}))$ if this value is in $P$, and $g(s)=0$ otherwise; on all other sizes (including $\emptyset$) put $g=0$. Take $A\in[\lambda]^\mu$ and $\xi\notin g''[A]^{<\omega}$; $\xi\ne0$ since $g(\emptyset)=0$. Let $D$ be the first $\omega$ points of $A$, $B=A\setminus(\sup D+1)$ (so $|B|=\mu$), and $N$ the Skolem hull of $B$. Then $N\prec\mathfrak A$ (Tarski--Vaught), $B\subseteq N$, and $|N|\le\aleph_0\cdot|B|^{<\omega}=\mu$, so $|N|=\mu$. If $y\in N\cap P$, then $y=\tau_k(b_1,\dots,b_{r_k})$ for some $k$ and some $b_1<\dots<b_{r_k}$ in $B$ (Skolem terms are closed under permuting and identifying variables). Put $s=\{d_1,\dots,d_{N_k-r_k}\}\cup\{b_1,\dots,b_{r_k}\}$ with distinct $d_i\in D$; its last $r_k$ points are the $b_i$, so $g(s)=e(y)$ and $s\in[A]^{<\omega}$. Hence $e(y)\ne\xi$, i.e.\ $e^{-1}(\xi)\in P\setminus N$.
+\end{proof}
+
+\begin{theoremB}[Wu, MathOverflow 511508, May 2026]
+If $|m|\to[\cc^+]^{\aleph_0}_{\cc^+}$ for some infinite $m$, then $0^\sharp$ exists. Consequently, if $0^\sharp$ does not exist (in particular in $L$), then $\Col^{\aleph_0}(m)$ and $\Col(m)$ hold for every infinite $m$, i.e.\ $\Phi_{598}$ holds.
+\end{theoremB}
+\begin{proof}
+Let $\mu=\cc^+$ and $\lambda=|m|$; then $\lambda\ge\mu$ by Lemma~\ref{lem:basic}(1), and $\mu^{<\omega}=\mu$. By Lemma~\ref{lem:B1}, $\lambda\to[\mu]^{<\omega}_\mu$. Apply Lemma~\ref{lem:B2} to $(L_\lambda,\in)$, whose universe has size $\lambda$, with $P=\mu$: there is $N\prec(L_\lambda,\in)$ with $|N|=\mu$ and $\mu\not\subseteq N$. \PROVED{} so far.
+
+By the condensation lemma the transitive collapse of $N$ is $L_\alpha$ for some $\alpha$ \STD{Jech 2003, Ch.~13, Condensation Lemma}, and $|\alpha|=|L_\alpha|=\mu$, so $\alpha\ge\mu$. The ordinal $\alpha$ is a limit: $L_\lambda$ has no largest ordinal, $N\prec L_\lambda$ inherits this, and so does $L_\alpha\cong N$. The inverse collapse $\pi:L_\alpha\to L_\lambda$ is elementary. If $\pi(\beta)=\beta$ for all $\beta<\mu$, then $\mu\subseteq\ran\pi=N$, a contradiction; so $\delta=\crit(\pi)<\mu=|\alpha|$.
+
+Now apply Kunen's criterion: \emph{if $\alpha$ is a limit ordinal and $\pi:L_\alpha\to L_\beta$ is elementary with $\crit(\pi)<|\alpha|$, then $0^\sharp$ exists.} \STD{Kunen. This local form is the one used in the classical proof that Chang's conjecture implies $0^\sharp$, which Foreman sketches in \cite[p.~253]{Fo15}: the inverse collapse of $N\prec L_{\omega_2}$ yields an $L$-ultrafilter on its critical point, and hence $0^\sharp$. Jech 2003, Thm.~18.20 is the global form: $0^\sharp$ exists iff there is a nontrivial elementary $j:L\to L$. We did not check a book theorem number for the local form.} The consequence uses Lemma~\ref{lem:basic}(2) and $L\models\neg\exists0^\sharp$.
+\end{proof}
+
+\section{Independence}
+
+\begin{corollary}\label{cor:ind}
+\begin{enumerate}
+\item If ZFC is consistent, so is ZFC $+\ \Phi_{598}$ (Theorem~B in $L$).
+\item If ZFC $+$ ``there is a huge cardinal'' is consistent, so is ZFC $+\ \neg\Phi_{598}$ (Theorem~A, by forcing over a model of ZFC $+$ huge; standard metamathematics).
+\end{enumerate}
+Hence, assuming $\mathrm{Con}(\mathrm{ZFC}+\exists\text{ huge})$, the Formal Conjectures statement \texttt{erdos\_598}, read in ZFC as $\Phi_{598}$, is neither provable nor refutable in ZFC; by Lemma~\ref{lem:basic}(2) the same holds for the variant with countably infinite subsets. The consistency-strength bracket for $\neg\Phi_{598}$ moves from $[0^\sharp,\mathrm{I1}]$ (EPAD report \S6; Plasma page E0598) to $[0^\sharp,\text{huge}]$. The upper end is essentially due to Laver (1982) and, by the route of Section~\ref{sec:credit}, to Kunen, Laver and Foreman. A large gap remains at the bottom of the bracket.
+\end{corollary}
+
+\begin{remark}[Lean]
+\texttt{erdos\_598} is universe-polymorphic. The two sides rule out different things. The $L$ side rules out a Lean \emph{refutation}: in $L$, or in $L$ with inaccessible cardinals to interpret Lean's universes ($L$ has no $0^\sharp$), the statement holds for every type, by Theorem~B. The huge side rules out a Lean \emph{proof}: in the model of Theorem~A, with an inaccessible above $\lambda$ to interpret a universe containing a type of size $\lambda$, the statement fails. A formal ``independence of Lean's theory'' therefore needs models of Lean's universe hierarchy on both sides, for example inaccessibles above $\lambda$ on the huge side; this is the same fine print as for other large-cardinal independence results. Nothing here is formalised.
+\end{remark}
+
+\section{Credit, prior work and what this note adds}\label{sec:credit}
+
+\subsection*{Prior work}
+\begin{itemize}
+\item R.~Laver \cite{Lav}, \S4: from a huge cardinal, a variant model with $\kappa=\aleph_2$, $\lambda=\aleph_3$ and $\aleph_3\to[\aleph_2]^{\aleph_0}_{\aleph_2,\aleph_1}$ (as reported; see the GAP above).
+\item K.~Kunen \cite{Kun} and Laver, with M.~Foreman \cite{Fo02}. Foreman's open-access survey \cite[Thms.~1.6 and 1.8]{Fo15} states: (Kunen/Laver) $\mathrm{Con}(\mathrm{ZFC}+\exists\text{ huge})$ implies, for all $n\ge1$, $\mathrm{Con}(\mathrm{ZFC}+\mathrm{GCH}+(\omega_{n+1},\omega_n)\twoheadrightarrow(\omega_n,\omega_{n-1}))$; and (Foreman \cite{Fo02}) assuming CH, $(\omega_3,\omega_2)\twoheadrightarrow(\omega_2,\omega_1)$ is equivalent to $\omega_3\to[\omega_2]^{\omega}_{\omega_2}$. Together, with $n=2$: from a huge cardinal there is a model of GCH and $\omega_3\to[\omega_2]^{\omega}_{\omega_2}$. If the exponent $\omega$ there means cardinality (Foreman writes all cardinals as $\omega_n$, which suggests it), this is $\neg\Col^{\aleph_0}(\aleph_3)$, hence $\neg\Col(\aleph_3)$ by Lemma~\ref{lem:basic}(2), hence $\neg\Phi_{598}$. \GAP{We have not read \cite{Fo02}, so we do not know which reading its proof gives.}
+\item P.~Komj\'ath \cite{Kom}: records Laver's result against the Erd\H{o}s--Hajnal question whether $\lambda\not\to[\kappa]^\tau_{\kappa^\tau}$ always holds, of which \#598 is the case $\kappa=\cc^+$, $\tau=\omega$ (as quoted by Wu). Komj\'ath's reference list contains Laver's paper with the bibliographic data given below.
+\item F.~Wu \cite{Wu}, MathOverflow question 511508 and accepted answer 511626 (May 2026): the $0^\sharp$ lower bound (Theorem~B); an I1 upper bound via Garti--Hayut; cites Laver's huge-cardinal relation but doubts that it uses the size reading.
+\item P.~Chojecki (Apr 2026) and the EPAD working report (28 Jul 2026, PARTIAL): I1 via S.~Garti and Y.~Hayut \cite{GH1,GH2}. The EPAD report (\S7) names deriving the negative relation ``from assumptions below I1'' as the missing lemma. Plasma's E0598 page (unchanged since Oct 2026) also stops at I1 and does not mention Laver.
+\item M.~Eskew and Y.~Hayut \cite{EH}: relative to a huge cardinal, the global Chang conjecture $(\kappa^+,\kappa)\twoheadrightarrow(\mu^+,\mu)$ for every successor $\kappa$ and every $\mu<\kappa$ (answering a question of Foreman); from a supercompact, $(\kappa^+,\kappa)\twoheadrightarrow(\mu^+,\mu)$ for many pairs with $\kappa>\mu^+$. These are Chang properties for structures in a countable language. By the standard equivalence $\kappa\to[\mu]^{<\omega}_{\rho^+}\iff(\kappa,\rho^+)\twoheadrightarrow(\mu,\rho)$ (recalled in \cite[p.~253]{Fo15}) they give square-bracket relations with \emph{finite} exponents. They do not directly give the countable-exponent relation: a colouring of countable subsets is not a finitary function, and absorbing it needs witnesses closed under countable subsets (Remark~\ref{rem:cc}), which their theorem does not state. The instance needed here, $(\omega_3,\omega_2)\twoheadrightarrow(\omega_2,\omega_1)$ with GCH, is already the Kunen--Laver theorem above, so for \#598 their result adds nothing beyond it.
+\item Not accessible to us: Foreman's Handbook chapter \emph{Ideals and generic elementary embeddings} \cite{FoH} and Foreman \cite{Fo82}. Web searches found no openly accessible copy of either, and the publisher's page for the chapter did not respond; course notes based on the chapter that we could read (S.-D.~Friedman, Vienna) do not treat this relation. Either work may contain the countably closed Chang property $(\lambda,\omega_2)\twoheadrightarrow(\omega_2,\omega_1)$ after $\Coll(\omega_1,{<}\kappa)$, which is Theorem~A in another form (Remark~\ref{rem:cc}).
+\end{itemize}
+No source we found gives a complete proof in the size reading that is connected to \#598. aiXiv (two partial results, Dec 2026, both on the positive side) and arXiv math.LO searches found nothing closer.
+
+\begin{remark}[Countably closed Chang witnesses]\label{rem:cc} \PROVED.
+Let $\theta$ be a large regular cardinal and $c:[\lambda]^{\le\aleph_0}\to\omega_2$. Suppose there is $N\prec(H_\theta,\in,c)$ with $|N\cap\lambda|=\aleph_2$, $|N\cap\omega_2|=\aleph_1$ and $[N\cap\lambda]^{\le\aleph_0}\subseteq N$. Then $X=N\cap\lambda$ satisfies $|c''[X]^{\le\aleph_0}|\le\aleph_1$, because each $s\in[X]^{\le\aleph_0}$ lies in $N$, so $c(s)\in N\cap\omega_2$. So if such an $N$ exists for every $c$, then $\lambda\to[\aleph_2]^{\le\aleph_0}_{\aleph_2,\aleph_1}$. Without the closure condition, $N$ only absorbs finitary functions. In the proof of Theorem~A, the set $Y=j''\lambda$ plays the role of $N\cap\lambda$ inside $M[G^*]$: Step A8 is the closure condition.
+\end{remark}
+
+\subsection*{What this note adds}
+Theorem~A is a routine application of the generic huge-embedding method (Kunen 1978; Laver 1982); a set theorist would call it folklore, and, up to the reading of the exponent, the relation it gives is in the literature twice (Laver; Kunen--Laver with Foreman). The contribution here is (i) a complete, self-contained proof in the size reading, which is the reading the formal statement needs and which settles Wu's stated doubt for this route; (ii) Lemma~\ref{lem:basic}(2), which passes between countably infinite and all countable subsets; and (iii) the observation that this closes the gap named in the EPAD working report (I1 to huge). The bracket $[0^\sharp,\text{huge}]$ still has a large gap at the bottom.
+
+\subsection*{What a set theorist would check first}
+\begin{enumerate}
+\item Step A2: $j(P)=\Coll(\omega_1,{<}\lambda)^V$ (needs ${}^\omega M\subseteq M$) and Step A5: $j(p)=p$, so $j''G\subseteq G^*$ with no master condition.
+\item Step A8: countable subsets of $j''\lambda$ in $M[G^*]$ are images $j^+(t)$ of sets $t\in V[G]$ (needs $Q$ $\sigma$-closed in $V[G]$).
+\item Step A7: $j''\lambda\in M$ and $M[G^*]\models|j''\lambda|=\omega_2$ (needs hugeness).
+\item Step A1: CH and $\kappa=\aleph_2=\cc^+$ in $V[G]$.
+\item Theorem~B: the exact form of Kunen's criterion (hypotheses: $\alpha$ limit, $\crit(\pi)<|\alpha|$).
+\end{enumerate}
+
+\subsection*{List of gaps}
+\begin{itemize}
+\item[G1] (attribution, not mathematics) Laver's \S4 statement, the CH clause in its model, and the meaning of its exponent are second-hand (Plasma card, Komj\'ath via Wu). The reading of the exponent in Foreman's theorem \cite{Fo02} is unchecked. Theorem~A depends on none of these.
+\item[G2] (citations) Theorem numbers marked as not checked against the book were not checked. Kunen's local criterion is cited without a book theorem number.
+\end{itemize}
+No mathematical step of Theorem~A or Theorem~B is left open.
+
+\subsection*{Revision note and AI disclosure}
+Version 1.1 makes these changes after an AI referee report (verdict: correct after minor fixes): (H1) and (H3) now prove that $\kappa$ is inaccessible and that $\lambda$ is inaccessible in $V$, and Step A1 proves it in $V[G]$; the Lean remark has the two sides the right way round; the Jech references in (L3) are corrected, and the unverified numbers ``Jech Thm.~18.27'' and ``Kanamori Thm.~21.1'' are removed; Theorem~B states the limit-ordinal hypothesis; the notation distinguishes size ($\aleph_0$) from order type ($\otp\omega$), and Lemma~\ref{lem:basic}(2),(4) are new; the abstract's attributions are hedged as in the body; Eskew--Hayut's huge-cardinal theorem and Foreman's theorem \cite{Fo02,Fo15} are cited; Remark~\ref{rem:adv}(3),(4) are reworded. No statement of Theorem~A or Theorem~B changes. This note was drafted with Claude Opus 5.5 (Anthropic) under the direction of Javi Lopez; the referee pass was also an AI pass. No human referee has checked it.
+
+\begin{thebibliography}{99}
+\bibitem{Cum} J.~Cummings, Iterated forcing and elementary embeddings, in \emph{Handbook of Set Theory}, Springer, 2010, 775--883.
+\bibitem{Er87} P.~Erd\H{o}s, Some problems on finite and infinite graphs, in \emph{Logic and Combinatorics}, Contemp.\ Math.\ 65 (1987), 223--228.
+\bibitem{EH} M.~Eskew and Y.~Hayut, On the consistency of local and global versions of Chang's Conjecture, Trans.\ Amer.\ Math.\ Soc.\ 370 (2018), no.~4, 2879--2905; arXiv:1607.04904.
+\bibitem{Fo82} M.~Foreman, Large cardinals and strong model theoretic transfer properties, Trans.\ Amer.\ Math.\ Soc.\ 272 (1982), 427--463.
+\bibitem{Fo02} M.~Foreman, Stationary sets, Chang's conjecture and partition theory, in \emph{Set Theory: The Hajnal Conference}, DIMACS Ser.\ Discrete Math.\ Theoret.\ Comput.\ Sci.\ 58, Amer.\ Math.\ Soc., 2002, 73--94.
+\bibitem{FoH} M.~Foreman, Ideals and generic elementary embeddings, in \emph{Handbook of Set Theory}, Springer, 2010, 885--1147.
+\bibitem{Fo15} M.~Foreman, Chang's conjecture, generic elementary embeddings and inner models for huge cardinals, Bull.\ Symb.\ Logic 21 (2015), 251--269, doi:10.1017/bsl.2015.19 (open access, CC BY 4.0).
+\bibitem{GH1} S.~Garti and Y.~Hayut, Magidor cardinals, J.\ Math.\ Soc.\ Japan 70 (2018), 1--23.
+\bibitem{GH2} S.~Garti and Y.~Hayut, The first omitting cardinal for Magidority, Math.\ Log.\ Q.\ 65 (2019), 95--104.
+\bibitem{Jech} T.~Jech, \emph{Set Theory}, 3rd millennium ed., Springer, 2003.
+\bibitem{Kan} A.~Kanamori, \emph{The Higher Infinite}, 2nd ed., Springer, 2003.
+\bibitem{Kom} P.~Komj\'ath, The Erd\H{o}s--Hajnal problem list, Bull.\ Symb.\ Logic 31 (2025), 418--461, doi:10.1017/bsl.2025.1.
+\bibitem{Kun} K.~Kunen, Saturated ideals, J.\ Symbolic Logic 43 (1978), 65--76.
+\bibitem{Lav} R.~Laver, An $(\aleph_2,\aleph_2,\aleph_0)$-saturated ideal on $\omega_1$, in \emph{Logic Colloquium '80}, Stud.\ Logic Found.\ Math.\ 108, North-Holland, 1982, 173--180.
+\bibitem{Wu} F.~Wu, On Erd\H{o}s Problem \#598, MathOverflow question 511508 and answer 511626 (May 2026).
+\bibitem{FC} Formal Conjectures, \texttt{FormalConjectures/ErdosProblems/598.lean}, google-deepmind/formal-conjectures, commit \texttt{7db2ea3b91}.
+\bibitem{EPAD} Erd\H{o}s Problem a Day, problem 598 and working report (28 Jul 2026).
+\end{thebibliography}
+
+\end{document}

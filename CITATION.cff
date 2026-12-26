@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the paper and the revision consulted. The key ideas are due to Laver, Kunen, Foreman and Wu; see the paper."
+title: "Erdős Problem #598 is independent of ZFC relative to a huge cardinal"
+authors:
+  - family-names: Lopez
+    given-names: Javi
+type: software
+version: "1.1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/Javilop/erdos-598-independence"
+date-released: 2026-12-26
+keywords:
+  - Erdős problems
+  - partition calculus
+  - huge cardinal
+  - independence
+preferred-citation:
+  type: unpublished
+  title: "Erdős Problem #598 is independent of ZFC relative to a huge cardinal: a complete proof of the huge-cardinal side, after Laver, Kunen, Foreman and Wu"
+  authors:
+    - family-names: Lopez
+      given-names: Javi
+  year: 2026
+  url: "https://github.com/Javilop/erdos-598-independence/blob/main/paper.tex"
+  license: CC-BY-4.0
+  notes: "Drafted with Claude Opus 5.5 (Anthropic). Not peer reviewed."
